@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#100d19">
+    <meta name="description" content="Share a thought anonymously. Every confession is reviewed before it can appear.">
+    <title>REVELIO — A little magic, a little honesty</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="/static/script.js" defer></script>
+  </head>
+  <body>
+    <div class="page-glow" aria-hidden="true"></div>
+    <header class="site-header">
+      <a class="wordmark" href="/" aria-label="REVELIO home">
+        <span class="brand-spark" aria-hidden="true">✦</span> REVELIO
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="#feed">The wall</a>
+        <a class="nav-submit" href="#share">Share a thought <span aria-hidden="true">↗</span></a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="eyebrow"><span class="eyebrow-line"></span> A quiet corner of the internet</div>
+        <h1 id="hero-title">Some thoughts are<br>ready to <span>be revealed.</span></h1>
+        <p class="hero-copy">Reveal your thoughts. Keep your identity secret.</p>
+        <a class="button button-primary hero-button" href="#share">Leave a confession <span aria-hidden="true">↓</span></a>
+        <p class="privacy-note">No account needed. Your confession is reviewed before it can appear.</p>
+        <div class="orbit orbit-one" aria-hidden="true">✧</div>
+        <div class="orbit orbit-two" aria-hidden="true">✦</div>
+      </section>
+
+      <section class="content-grid" aria-label="Confessions and submission form">
+        <section class="feed-section panel" id="feed" aria-labelledby="feed-title">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">WORDS FROM THE WALL</p>
+              <h2 id="feed-title">The confession wall</h2>
+            </div>
+            <span class="live-label"><span class="live-dot"></span> Reviewed &amp; shared</span>
+          </div>
+
+          <div class="feed-controls">
+            <label class="sr-only" for="category-filter">Filter by category</label>
+            <select id="category-filter">
+              <option value="">All categories</option>
+              <option value="Love">Love</option>
+              <option value="Friendship">Friendship</option>
+              <option value="School">School</option>
+              <option value="Secrets">Secrets</option>
+              <option value="Life">Life</option>
+            </select>
+            <label class="search-box">
+              <span class="sr-only">Search confessions</span>
+              <span aria-hidden="true">⌕</span>
+              <input id="search-input" type="search" maxlength="100" placeholder="Search the wall">
+            </label>
+          </div>
+
+          <p class="message" id="feed-message" role="status" aria-live="polite">Loading approved confessions…</p>
+          <div class="confession-list" id="confession-list"></div>
+        </section>
+
+        <aside class="share-section panel" id="share" aria-labelledby="share-title">
+          <p class="eyebrow">YOUR WORDS, YOUR WAY</p>
+          <h2 id="share-title">Leave a little<br><span>something here.</span></h2>
+          <p class="form-intro">No name, no account, just your words. A moderator will review your confession before it can be shared.</p>
+
+          <form id="confession-form">
+            <label for="confession-text">Your confession</label>
+            <textarea id="confession-text" name="text" rows="6" minlength="10" maxlength="500" required placeholder="Let it out... (10–500 characters)"></textarea>
+            <div class="field-meta">
+              <span>Keep it kind. Leave out names and personal details.</span>
+              <span id="character-count">0 / 500</span>
+            </div>
+
+            <label for="confession-category">Choose a category</label>
+            <select id="confession-category" name="category" required>
+              <option value="" disabled selected>Pick the closest fit</option>
+              <option value="Love">Love</option>
+              <option value="Friendship">Friendship</option>
+              <option value="School">School</option>
+              <option value="Secrets">Secrets</option>
+              <option value="Life">Life</option>
+            </select>
+            <label class="guideline-check">
+              <input id="guidelines-check" type="checkbox" required>
+              <span>I won't include identifying details, target someone, or use this to threaten or hurt anyone.</span>
+            </label>
+            <button class="button button-primary submit-button" id="submit-button" type="submit">Send for review <span aria-hidden="true">✦</span></button>
+            <p class="message form-message" id="form-message" role="status" aria-live="polite"></p>
+          </form>
+
+          <div class="privacy-card">
+            <span class="privacy-icon" aria-hidden="true">✧</span>
+            <p><strong>A note about privacy</strong><br>We don't ask for your name or account. Website operators and hosting services may still process technical details, such as your connection address.</p>
+          </div>
+        </aside>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="wordmark footer-mark" href="/">✦ REVELIO</a>
+      <p>Made for honest thoughts and kinder corners.</p>
+      <a href="/admin">Moderator sign in</a>
+    </footer>
+
+    <dialog class="report-dialog" id="report-dialog" aria-labelledby="report-title">
+      <form id="report-form">
+        <button class="dialog-close" id="close-report" type="button" aria-label="Close report dialog">×</button>
+        <p class="eyebrow">HELP KEEP THE WALL KIND</p>
+        <h2 id="report-title">Report this confession</h2>
+        <p>Tell moderators what needs a closer look. Reports do not reveal who you are.</p>
+        <label for="report-reason">What is the concern?</label>
+        <select id="report-reason" required>
+          <option value="bullying">Bullying or harassment</option>
+          <option value="personal_information">Personal or identifying information</option>
+          <option value="threats">Threats or encouragement of harm</option>
+          <option value="inappropriate">Inappropriate content</option>
+          <option value="other">Something else</option>
+        </select>
+        <p class="message" id="report-message" role="status" aria-live="polite"></p>
+        <div class="dialog-actions">
+          <button class="button button-quiet" id="cancel-report" type="button">Cancel</button>
+          <button class="button button-primary" id="send-report" type="submit">Send report</button>
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>
